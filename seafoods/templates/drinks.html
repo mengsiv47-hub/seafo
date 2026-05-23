@@ -1,0 +1,70 @@
+{% extends 'homepage.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Header -->
+    <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold text-info">🍹 Drinks Menu</h2>
+        <p class="text-muted">Refreshing beverages to complete your meal</p>
+    </div>
+
+    <!-- Drinks Grid -->
+    <div class="row g-4">
+
+        {% for drinks in Drink %}
+        <div class="col-md-4 col-sm-6">
+
+            <div class="card border-0 shadow-lg h-100 drink-card">
+
+                <!-- Image -->
+                <img src="{{ Drink.image.url }}" class="card-img-top" style="height: 220px; object-fit: cover;"
+                    alt="{{ drink.name }}"> 
+
+                <div class="card-body d-flex flex-column">
+
+                    <!-- Name -->
+                    <h5 class="card-title fw-bold">{{ drinks.name }}</h5>
+
+                    <!-- Description -->
+                    <p class="card-text text-muted small">
+                        {{ drinks.description|truncatewords:15 }}
+                    </p>
+
+                    <!-- Price -->
+                    <h6 class="text-danger fw-bold mb-3">
+                        💲{{ drinks.price }}
+                    </h6>
+
+                    <!-- Button -->
+                    <a href="#" class="btn btn-info text-white mt-auto w-100">
+                        🛒 Add to Cart
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<!-- Hover Animation -->
+<style>
+    .drink-card {
+        border-radius: 15px;
+        transition: all 0.3s ease;
+    }
+
+    .drink-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+</style>
+
+{% endblock %}
