@@ -1,39 +1,291 @@
 {% extends 'homepage.html' %}
 {% block content %}
 
+<style>
+    /* =========================
+       About Page
+    ========================= */
+
+    .about-hero {
+        min-height: 75vh;
+        background:
+            linear-gradient(rgba(15, 23, 42, 0.75),
+                rgba(15, 23, 42, 0.75)),
+            url('https://images.unsplash.com/photo-1555992336-03a23c7b20ee')
+            center/cover no-repeat;
+
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .about-hero::before {
+        content: "";
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        background: rgba(13, 110, 253, 0.15);
+        border-radius: 50%;
+        filter: blur(120px);
+        top: -120px;
+        right: -120px;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-subtitle {
+        color: #cbd5e1;
+        font-size: 1.2rem;
+        max-width: 650px;
+        margin: auto;
+        line-height: 1.8;
+    }
+
+    /* Section */
+    .section-title {
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .section-title::after {
+        content: "";
+        width: 70px;
+        height: 4px;
+        background: #0d6efd;
+        position: absolute;
+        left: 0;
+        bottom: -10px;
+        border-radius: 10px;
+    }
+
+    .about-text {
+        color: #64748b;
+        line-height: 1.9;
+        font-size: 1.05rem;
+    }
+
+    /* Image */
+    .about-image {
+        border-radius: 25px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .about-image img {
+        transition: 0.5s ease;
+    }
+
+    .about-image:hover img {
+        transform: scale(1.05);
+    }
+
+    /* Cards */
+    .info-card {
+        background: white;
+        border-radius: 20px;
+        padding: 35px 25px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        transition: 0.3s ease;
+        height: 100%;
+    }
+
+    .info-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+
+    .info-icon {
+        width: 75px;
+        height: 75px;
+        margin: auto;
+        border-radius: 50%;
+        background: rgba(13,110,253,0.1);
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        color: #0d6efd;
+        font-size: 30px;
+        margin-bottom: 20px;
+    }
+
+    .info-card h5 {
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .info-card p {
+        color: #64748b;
+        line-height: 1.7;
+    }
+</style>
+
 <!-- Hero Section -->
-<div class="bg-dark text-white text-center py-5" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1555992336-03a23c7b20ee') center/cover;">
+<section class="about-hero text-white text-center">
+
+    <div class="container hero-content">
+
+        <h1 class="display-3 fw-bold mb-4">
+            About Our Seafood Restaurant 🦐
+        </h1>
+
+        <p class="hero-subtitle">
+            Experience the finest seafood crafted with passion,
+            premium ingredients, and authentic coastal flavors
+            in an elegant dining atmosphere.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- About Section -->
+<section class="py-5 bg-light">
 
     <div class="container py-5">
-        <h1 class="display-4 fw-bold">About Our Seafood Restaurant 🦐</h1>
-        <p class="lead">Fresh ocean flavors, crafted with passion & perfection</p>
-    </div>
 
-</div>
+        <div class="row align-items-center g-5">
 
+            <!-- Image -->
+            <div class="col-lg-6">
 
-<div class="container py-5">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1555992336-03a23c7b20ee"
+                        class="img-fluid w-100"
+                        alt="Seafood Restaurant">
+                </div>
 
-    <!-- Story Section -->
-    <div class="row align-items-center mb-5">
+            </div>
 
-        <div class="col-md-6 mb-3">
-            <img src="https://images.unsplash.com/photo-1555992336-03a23c7b20ee"
-                class="img-fluid rounded-4 shadow-lg" alt="Restaurant">
+            <!-- Content -->
+            <div class="col-lg-6">
+
+                <h2 class="section-title">
+                    Our Story 🌊
+                </h2>
+
+                <p class="about-text mt-4">
+                    Founded with a passion for exceptional seafood,
+                    our restaurant was built to bring the freshest
+                    ocean flavors directly to your table.
+                </p>
+
+                <p class="about-text">
+                    Every ingredient is carefully selected daily to ensure
+                    premium quality, freshness, and unforgettable taste.
+                    From classic coastal recipes to modern culinary creations,
+                    our chefs blend tradition and innovation into every dish.
+                </p>
+
+                <p class="about-text">
+                    More than just dining, we aim to create memorable
+                    experiences through warm hospitality, elegant ambiance,
+                    and world-class seafood cuisine.
+                </p>
+
+            </div>
+
         </div>
 
-        <div class="col-md-6">
-            <h2 class="fw-bold mb-3">Our Story 🌊</h2>
+    </div>
+
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="fw-bold">
+                Why Choose Us
+            </h2>
+
             <p class="text-muted">
-                Our journey began with a simple mission — to bring the freshest seafood experience to your table.
-                We carefully select ingredients every day to ensure quality, taste, and freshness.
+                Excellence in every detail
             </p>
-            <p class="text-muted">
-                From traditional recipes to modern fusion dishes, our chefs create meals that celebrate the ocean’s best flavors.
-            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Card 1 -->
+            <div class="col-md-4">
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+                        <i class="fas fa-fish"></i>
+                    </div>
+
+                    <h5>Fresh Ingredients</h5>
+
+                    <p>
+                        We source premium seafood daily to ensure
+                        unmatched freshness and flavor.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-md-4">
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+
+                    <h5>Expert Chefs</h5>
+
+                    <p>
+                        Our experienced chefs craft elegant dishes
+                        inspired by global seafood cuisine.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-md-4">
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <h5>Premium Experience</h5>
+
+                    <p>
+                        Enjoy a sophisticated atmosphere with
+                        exceptional service and memorable dining.
+                    </p>
+
+                </div>
+
+            </div>
+
         </div>
 
     </div>
+
+</section>
+
+{% endblock %}
 
 
     <!-- Features Section -->
